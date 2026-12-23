@@ -8,4 +8,4 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "QueensCubic"
-roots = ["Core", "Count", "Dual", "Stress", "Generic", "LemmaA", "Main"]
+roots = ["Core", "Count", "Dual", "Stress", "Generic", "LemmaA", "Main", "ColorB", "KempeB", "GoodB", "LemmaB", "Cyc", "Moore", "Girth", "TwoCyc", "ThreeCyc"]

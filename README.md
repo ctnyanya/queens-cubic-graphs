@@ -16,10 +16,10 @@ Consequently every graph of maximum degree at most 3 has slope parameter at most
 
 ## How the proof works
 
-1. **Directions first, positions later.** Give every edge one of the four directions (vertical, horizontal, two diagonals) so that the three edges at a vertex get different directions. The placements that respect these directions form a linear space; if no forbidden alignment holds on the whole space, a generic point is a valid placement.
-2. **Forbidden alignments are stresses.** A forbidden alignment of two vertices is equivalent to a system of forces on the edges that balances everywhere except at those two vertices. Three forces in different directions balance only if they are all zero or all nonzero, so such a stress fills whole regions, and on every cycle inside such a region a certain product of ratios must equal 1.
-3. **A formula for that product.** The factor contributed by a vertex depends only on the three colours there, through a 4×3 table (checked in Lean). From it: if the edges leaving a cycle include both an axis direction and a diagonal one, recolouring the cycle's own edges makes the exponent of 2 in the product positive, so the product is not 1 (the counting is checked in Lean for cycles of any length).
-4. **3-connected graphs with at least 20 vertices.** Find three disjoint cycles, colour the other edges by an Euler tour so that each cycle sees both classes, and make all three cycles non-trivial. Removing any two vertices leaves one of them intact, so no forbidden alignment is forced.
+1. **Directions first, positions later.** Give every edge one of the four directions (vertical, horizontal, two diagonals) so that the three edges at a vertex get different directions. The placements that respect these directions form a linear space; if no forbidden alignment holds on the whole space, a generic point is a valid placement (checked in Lean).
+2. **Forbidden alignments are stresses.** A forbidden alignment of two vertices is equivalent to a system of forces on the edges that balances everywhere except at those two vertices. Three forces in different directions balance only if they are all zero or all nonzero, so such a stress fills whole regions, and on every cycle inside such a region a certain product of ratios must equal 1 (checked in Lean).
+3. **A formula for that product.** The factor contributed by a vertex depends only on the three colours there, through a 4×3 table (checked in Lean). From it: if the edges leaving a cycle include both an axis direction and a diagonal one, recolouring the cycle's own edges makes the exponent of 2 in the product positive, so the product is not 1 (checked in Lean for cycles of any length, including that the recolouring is always possible).
+4. **3-connected graphs with at least 20 vertices.** Find three disjoint cycles, colour the other edges by an Euler tour so that each cycle sees both classes, and make all three cycles non-trivial. Removing any two vertices leaves one of them intact, so no forbidden alignment is forced. The step from the three cycles and the colouring to a queens placement is checked in Lean; finding the cycles and the colouring is not.
 5. **Graphs with at most 18 vertices.** All 45 982 connected ones were checked by computer with two methods that share no code.
 6. **Low connectivity.** Cut along bridges, 2-edge cuts, ladders and triangles, and glue back with six gluing lemmas; the two exceptional small graphs K₄ and K₃,₃ are handled by computer.
 
@@ -34,7 +34,7 @@ The full proof is in [`PROOF.md`](PROOF.md) ([Chinese version](PROOF.zh.md)).
 ## Status
 
 - The proof, the programs and the Lean files were produced by Claude, an AI model made by Anthropic, at the request of the repository owner.
-- **No human mathematician has reviewed this work yet.** The parts most in need of review are the duality (Section 2), the Euler tour argument (Lemma B), the six gluing lemmas and the case analysis of the induction (Sections 7–8); these have written proofs and computer tests but are not formalized. Corrections are welcome; please open an issue.
+- **No human mathematician has reviewed this work yet.** The main line from a colouring to a queens placement (Sections 1–4 and the second half of Theorem 1) is checked in Lean with Mathlib. The parts most in need of review are the three-cycle lemma and the Euler tour argument (Lemma B, Section 5), the six gluing lemmas and the case analysis of the induction (Sections 7–8); these have written proofs and computer tests but are not formalized. Corrections are welcome; please open an issue.
 - A search on 23 December 2026 (web, arXiv, GitHub, Math Magic) found no earlier solution. That does not rule out unpublished or unindexed work.
 
 ## Contents
@@ -42,7 +42,7 @@ The full proof is in [`PROOF.md`](PROOF.md) ([Chinese version](PROOF.zh.md)).
 | Path | What it is |
 |---|---|
 | [`PROOF.md`](PROOF.md) | The proof ([Chinese version](PROOF.zh.md)) |
-| [`lean/`](lean/) | Lean 4 (no Mathlib): [`Core.lean`](lean/Core.lean) (relation coefficients, vertex factor formula, contribution table), [`Count.lean`](lean/Count.lean) (Lemma A for cycles of any length) |
+| [`lean/`](lean/) | Lean 4 with Mathlib: [`Core.lean`](lean/Core.lean) (finite tables), [`Dual.lean`](lean/Dual.lean) (duality), [`Stress.lean`](lean/Stress.lean) (all or nothing, Theorem 2.4), [`Generic.lean`](lean/Generic.lean) (faithful ⇒ integer queens), [`LemmaA.lean`](lean/LemmaA.lean) (Lemma A), [`Main.lean`](lean/Main.lean) (Lemma A on the graph; three cycles ⇒ queens), [`Count.lean`](lean/Count.lean) (an earlier list version of the counting) |
 | [`verify/cert_modp.cpp`](verify/cert_modp.cpp) | Method 1 for graphs up to 18 vertices: finds a colouring and certifies it modulo a prime |
 | [`verify/exact_coords.py`](verify/exact_coords.py) | Method 2: exact rational arithmetic, integer coordinates, every pair checked |
 | [`data/certs/`](data/certs/) | The colourings (`graph6` and colours), for 4 to 18 vertices; K₄ and K₃,₃ are absent, since they have no colouring satisfying (H) (their faithful colourings are in `construct/gadgets.py`) |
@@ -53,10 +53,10 @@ The full proof is in [`PROOF.md`](PROOF.md) ([Chinese version](PROOF.zh.md)).
 
 ## Checking it yourself
 
-**Lean.** This needs [elan](https://github.com/leanprover/elan); no Mathlib is used.
+**Lean.** This needs [elan](https://github.com/leanprover/elan); `lake exe cache get` downloads Mathlib's prebuilt files (several GB). `Check.lean` prints the axioms the main theorems use.
 
 ```bash
-cd lean && lake build
+cd lean && lake exe cache get && lake build && lake env lean Check.lean
 ```
 
 **Graphs up to 18 vertices.** This needs [nauty](https://pallini.di.uniroma1.it/) (`geng`).

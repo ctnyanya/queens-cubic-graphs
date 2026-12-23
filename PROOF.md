@@ -234,13 +234,15 @@ Proof. Each component has a faithful colouring by Theorem 2; apply Lemma 1.1 and
 
 | Part | Written proof | Computer | Lean |
 |---|---|---|---|
-| 1.1 faithful ⇒ queens | ✓ | | |
-| 2.1 duality, 2.3 support, 2.4 T ⇒ (H) | ✓ | compared with direct linear algebra during exploration | |
-| 2.2 all or nothing (relation coefficients, independence) | ✓ | | ✓ `Core.lean` |
+| 1.1 faithful ⇒ queens (integer coordinates, no three on a line) | ✓ | | ✓ `Generic.lean` (`queens_of_faithful`) |
+| 2.1 duality | ✓ | | ✓ `Dual.lean` (`stress_of_forced`) |
+| 2.2 all or nothing (relation coefficients, independence) | ✓ | | ✓ `Core.lean`, `Stress.lean` (`aon`) |
+| 2.3 support, 2.4 T ⇒ (H) (3-connected cubic graphs) | ✓ | compared with direct linear algebra during exploration | ✓ `Stress.lean` (`faithful_of_T`) |
 | 3.1 vertex factor formula | | | ✓ `vertex_factor` |
-| Lemma A: the construction is valid | ✓ | 197 370 random sequences | local validity `rule_valid` |
-| Lemma A: exponent of 2 = number of axis blocks ≥ 1 (any length) | ✓ | exhaustive for lengths 3–11 | ✓ `total_eq`, `lemmaA_count` |
-| Three-cycle lemma, Lemma B, Theorem 1 | ✓ | construction run on many graphs | |
+| Lemma A: the colouring is valid and proper (any length) | ✓ | 197 370 random sequences | ✓ `LemmaA.lean` (`cyc_valid`, `cyc_proper`); on the graph `Main.lean` (`lemmaA_graph`) |
+| Lemma A: exponent of 2 = number of axis blocks ≥ 1, cycle ratio ≠ 1 | ✓ | exhaustive for lengths 3–11 | ✓ `cyc_total`, `rho_seq_ne_one` (list version in `Count.lean`) |
+| Three-cycle lemma, Lemma B | ✓ | construction run on many graphs | |
+| Second half of Theorem 1: three disjoint cycles + a Lemma B colouring ⇒ queens | ✓ | | ✓ `queens_of_three_cycles` |
 | The 45 982 graphs with ≤ 18 vertices | | two independent methods | |
 | The construction on large graphs | | 3-connected graphs with 100–1000 vertices: random point mod p via FLINT, every pair checked (independent code, probabilistic) | |
 | Glued graphs with bridges, 2-edge cuts, ladders, several components | | 40 graphs, exact rational coordinates, every pair checked (independent code) | |
@@ -248,4 +250,4 @@ Proof. Each component has a faithful colouring by Theorem 2; apply Lemma 1.1 and
 | Gluing lemmas L1–L6 | ✓ | each tested on dozens to over a hundred random constructions, all passed | |
 | The case analysis of Theorem 2 | ✓ | | |
 
-Lean (`lean/`, plain Lean 4.36, no Mathlib): `lake build` succeeds, `leanchecker` replays both modules, and the main theorems depend only on Lean's three standard axioms, with no `sorry`. The duality, the Euler tour argument, the gluing lemmas and the case analysis of the induction have written proofs and computer tests only; they are not formalized.
+Lean (`lean/`, Lean 4.36 with Mathlib): `lake build` succeeds, `leanchecker` replays every module, and the main theorems depend only on Lean's three standard axioms, with no `sorry`. The main line from a colouring to a queens placement is formalized: the duality, all or nothing, the support argument for 3-connected graphs (Theorem 2.4), Lemma A (the colouring exists and the cycle ratio is not 1), and "three disjoint cycles + a Lemma B colouring ⇒ property T ⇒ faithful ⇒ queens with integer coordinates". In Lean, property T is stated with closed walks, which is slightly more general than cycles. Not formalized: the three-cycle lemma, Lemma B (the Euler tour), the gluing lemmas L1–L6 and the case analysis of Theorem 2, and the computer check of graphs up to 18 vertices (done by two programs that share no code).

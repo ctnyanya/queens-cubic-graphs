@@ -1,0 +1,6 @@
+lean/.lake/
+__pycache__/
+verify/cert_modp
+construct/mixed_certs.txt
+construct/mixed_coords.txt
+images/src/*.html

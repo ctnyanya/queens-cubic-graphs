@@ -1,0 +1,6 @@
+name = "QueensCubic"
+defaultTargets = ["QueensCubic"]
+
+[[lean_lib]]
+name = "QueensCubic"
+roots = ["Core", "Count"]

@@ -274,17 +274,15 @@ theorem bothClasses_congr {col col' : V → V → ℕ} {n : ℕ} {x : ZMod n →
   obtain ⟨⟨i, y, h1, h2, h3, h4⟩, ⟨j, z, g1, g2, g3, g4⟩⟩ := hb
   exact ⟨⟨i, y, h1, h2, h3, by rw [h]; exact h4⟩, ⟨j, z, g1, g2, g3, by rw [h]; exact g4⟩⟩
 
-/-- Second half of Theorem 1: a 3-connected cubic graph with three pairwise disjoint cycles and a proper colouring of the edges
-    off the cycles, in which the third edges of each cycle include both classes (the output of Lemma B), is a queens graph. -/
-theorem queens_of_three_cycles (hc : Cubic G) (h3 : ThreeConn G)
+/-- Second half of Theorem 1 (colouring): three pairwise disjoint cycles ⇒ a proper colouring with property T. -/
+theorem colT_of_three_cycles (hc : Cubic G) (h3 : ThreeConn G)
     {n₁ n₂ n₃ : ℕ} [NeZero n₁] [NeZero n₂] [NeZero n₃]
     {x₁ : ZMod n₁ → V} {x₂ : ZMod n₂ → V} {x₃ : ZMod n₃ → V}
     (hx₁ : IsCycle G n₁ x₁) (hx₂ : IsCycle G n₂ x₂) (hx₃ : IsCycle G n₃ x₃)
     (d12 : ∀ i j, x₁ i ≠ x₂ j) (d13 : ∀ i j, x₁ i ≠ x₃ j) (d23 : ∀ i j, x₂ i ≠ x₃ j)
     (hp : ProperOn G col (fun a b => CycEdge x₁ a b ∨ CycEdge x₂ a b ∨ CycEdge x₃ a b))
     (hb₁ : BothClasses G col x₁) (hb₂ : BothClasses G col x₂) (hb₃ : BothClasses G col x₃) :
-    ∃ Z : V → ℤ × ℤ, Function.Injective Z ∧ (∀ x y, x ≠ y → (Attack (Z x) (Z y) ↔ G.Adj x y)) ∧
-      (∀ x y z, x ≠ y → x ≠ z → y ≠ z → ¬ OnOneLine (Z x) (Z y) (Z z)) := by
+    ∃ col' : V → V → ℕ, ProperCol G col' ∧ PropT G col' := by
   -- first cycle
   obtain ⟨col₁, hp₁, hag₁, hr₁⟩ := lemmaA_graph hc hx₁ (E := fun a b => CycEdge x₂ a b ∨ CycEdge x₃ a b)
     (by
@@ -346,6 +344,20 @@ theorem queens_of_three_cycles (hc : Cubic G) (h3 : ThreeConn G)
         | exact d12 _ _ (hj.trans hk.symm)
         | exact d13 _ _ hj
         | exact d23 _ _ hk
+  exact ⟨col₃, hp', hT⟩
+
+/-- Second half of Theorem 1: a 3-connected cubic graph with three pairwise disjoint cycles and a proper colouring of the edges
+    off the cycles, in which the third edges of each cycle include both classes (the output of Lemma B), is a queens graph. -/
+theorem queens_of_three_cycles (hc : Cubic G) (h3 : ThreeConn G)
+    {n₁ n₂ n₃ : ℕ} [NeZero n₁] [NeZero n₂] [NeZero n₃]
+    {x₁ : ZMod n₁ → V} {x₂ : ZMod n₂ → V} {x₃ : ZMod n₃ → V}
+    (hx₁ : IsCycle G n₁ x₁) (hx₂ : IsCycle G n₂ x₂) (hx₃ : IsCycle G n₃ x₃)
+    (d12 : ∀ i j, x₁ i ≠ x₂ j) (d13 : ∀ i j, x₁ i ≠ x₃ j) (d23 : ∀ i j, x₂ i ≠ x₃ j)
+    (hp : ProperOn G col (fun a b => CycEdge x₁ a b ∨ CycEdge x₂ a b ∨ CycEdge x₃ a b))
+    (hb₁ : BothClasses G col x₁) (hb₂ : BothClasses G col x₂) (hb₃ : BothClasses G col x₃) :
+    ∃ Z : V → ℤ × ℤ, Function.Injective Z ∧ (∀ x y, x ≠ y → (Attack (Z x) (Z y) ↔ G.Adj x y)) ∧
+      (∀ x y z, x ≠ y → x ≠ z → y ≠ z → ¬ OnOneLine (Z x) (Z y) (Z z)) := by
+  obtain ⟨col', hp', hT⟩ := colT_of_three_cycles hc h3 hx₁ hx₂ hx₃ d12 d13 d23 hp hb₁ hb₂ hb₃
   exact queens_of_T hc h3 hp' hT
 
 end Queens

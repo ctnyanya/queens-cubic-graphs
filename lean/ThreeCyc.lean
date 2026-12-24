@@ -76,4 +76,10 @@ theorem queens_of_large (hc : Cubic G) (h3 : ThreeConn G) (hn : 20 ≤ Fintype.c
   obtain ⟨n₁, n₂, n₃, _, _, _, x₁, x₂, x₃, hx₁, hx₂, hx₃, d12, d13, d23⟩ := three_cycles hc hn
   exact queens_of_disjoint_cycles hc h3 hx₁ hx₂ hx₃ d12 d13 d23
 
+/-- Theorem 1 (colouring): a 3-connected cubic graph with at least 20 vertices has a proper colouring with property T. -/
+theorem colT_of_large (hc : Cubic G) (h3 : ThreeConn G) (hn : 20 ≤ Fintype.card V) :
+    ∃ col : V → V → ℕ, ProperCol G col ∧ PropT G col := by
+  obtain ⟨n₁, n₂, n₃, _, _, _, x₁, x₂, x₃, hx₁, hx₂, hx₃, d12, d13, d23⟩ := three_cycles hc hn
+  exact colT_of_disjoint_cycles hc h3 hx₁ hx₂ hx₃ d12 d13 d23
+
 end Queens

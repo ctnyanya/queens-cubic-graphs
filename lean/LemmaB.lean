@@ -216,4 +216,15 @@ theorem queens_of_disjoint_cycles (hc : Cubic G) (h3 : ThreeConn G)
     lemmaB hc (preconnected_of_threeConn hc h3) hx₁ hx₂ hx₃ d12 d13 d23
   exact queens_of_three_cycles hc h3 hx₁ hx₂ hx₃ d12 d13 d23 hp hb1 hb2 hb3
 
+/-- Second half of Theorem 1 (colouring): a 3-connected cubic graph with three pairwise disjoint cycles has a proper colouring with property T. -/
+theorem colT_of_disjoint_cycles (hc : Cubic G) (h3 : ThreeConn G)
+    {n₁ n₂ n₃ : ℕ} [NeZero n₁] [NeZero n₂] [NeZero n₃]
+    {x₁ : ZMod n₁ → V} {x₂ : ZMod n₂ → V} {x₃ : ZMod n₃ → V}
+    (hx₁ : IsCycle G n₁ x₁) (hx₂ : IsCycle G n₂ x₂) (hx₃ : IsCycle G n₃ x₃)
+    (d12 : ∀ i j, x₁ i ≠ x₂ j) (d13 : ∀ i j, x₁ i ≠ x₃ j) (d23 : ∀ i j, x₂ i ≠ x₃ j) :
+    ∃ col : V → V → ℕ, ProperCol G col ∧ PropT G col := by
+  obtain ⟨col, hp, hb1, hb2, hb3⟩ :=
+    lemmaB hc (preconnected_of_threeConn hc h3) hx₁ hx₂ hx₃ d12 d13 d23
+  exact colT_of_three_cycles hc h3 hx₁ hx₂ hx₃ d12 d13 d23 hp hb1 hb2 hb3
+
 end Queens

@@ -3,6 +3,11 @@ import Count
 import Main
 import LemmaB
 import ThreeCyc
+import GlueCut
+import GlueSub
+import GlueRung
+import GlueTri
+import GlueSide
 #print axioms pairwise_independent
 #print axioms relation_holds
 #print axioms relation_nonzero
@@ -27,3 +32,15 @@ import ThreeCyc
 #print axioms Queens.two_cycles
 #print axioms Queens.three_cycles
 #print axioms Queens.queens_of_large
+#print axioms Queens.glue_subdiv
+#print axioms Queens.glue_side
+#print axioms Queens.glue_bridge
+#print axioms Queens.glue_cut2_same
+#print axioms Queens.glue_cut2_diff
+#print axioms Queens.glue_rung
+#print axioms Queens.glue_tri
+#print axioms Queens.stress_push
+#print axioms Queens.nss_of_low
+#print axioms Queens.hh_edge
+#print axioms Queens.hh_of_closure
+#print axioms Queens.glue_disj

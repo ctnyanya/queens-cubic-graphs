@@ -34,7 +34,7 @@ Erich Friedman 在 [Math Magic 2005 年 8 月](https://erich-friedman.github.io/
 ## 现状
 
 - 证明、程序与 Lean 文件由 Anthropic 的 AI 模型 Claude 应仓库主人的要求完成。
-- **尚未经过任何数学家审阅。** 定理 1（3-连通、点数 ≥ 20 的三正则图都能用皇后摆出）已在 Lean（含 Mathlib）里完整验证。最需要审阅的是处理非 3-连通图的六个粘合引理与归纳的分情形（第 7–8 节）；这些有书面证明和计算机检验，但没有形式化。18 点以内的图由两个独立程序检查。欢迎指正，请开 issue。
+- **尚未经过任何数学家审阅。** 定理 1（3-连通、点数 ≥ 20 的三正则图都能用皇后摆出）已在 Lean（含 Mathlib）里完整验证。六个粘合引理（第 7 节）也已在 Lean 里验证。最需要审阅的是归纳的分情形（第 8 节），它把不是 3-连通的图拆成这些情形；这部分有书面证明和计算机检验，但没有形式化。18 点以内的图由两个独立程序检查。欢迎指正，请开 issue。
 - 2026 年 12 月 23 日在网页、arXiv、GitHub 与 Math Magic 上查过，没有找到更早的解答；这不排除未公开或未被收录的工作。
 
 ## 文件
@@ -42,7 +42,7 @@ Erich Friedman 在 [Math Magic 2005 年 8 月](https://erich-friedman.github.io/
 | 位置 | 内容 |
 |---|---|
 | [`PROOF.zh.md`](PROOF.zh.md) | 证明（[英文版](PROOF.md)） |
-| [`lean/`](lean/) | Lean 4 与 Mathlib：[`Core.lean`](lean/Core.lean)（有限的表），[`Dual.lean`](lean/Dual.lean)（对偶），[`Stress.lean`](lean/Stress.lean)（全有或全无、定理 2.4），[`Generic.lean`](lean/Generic.lean)（忠实 ⇒ 整数坐标的皇后摆法），[`LemmaA.lean`](lean/LemmaA.lean)（引理 A），[`Main.lean`](lean/Main.lean)（图上的引理 A；三个圈 ⇒ 皇后摆法），[`LemmaB.lean`](lean/LemmaB.lean)（引理 B，配合 `ColorB`、`KempeB`、`GoodB`），[`ThreeCyc.lean`](lean/ThreeCyc.lean)（三圈引理与定理 1，配合 `Cyc`、`Moore`、`Girth`、`TwoCyc`），[`Count.lean`](lean/Count.lean)（早先的列表版计数） |
+| [`lean/`](lean/) | Lean 4 与 Mathlib：[`Core.lean`](lean/Core.lean)（有限的表），[`Dual.lean`](lean/Dual.lean)（对偶），[`Stress.lean`](lean/Stress.lean)（全有或全无、定理 2.4），[`Generic.lean`](lean/Generic.lean)（忠实 ⇒ 整数坐标的皇后摆法），[`LemmaA.lean`](lean/LemmaA.lean)（引理 A），[`Main.lean`](lean/Main.lean)（图上的引理 A；三个圈 ⇒ 皇后摆法），[`LemmaB.lean`](lean/LemmaB.lean)（引理 B，配合 `ColorB`、`KempeB`、`GoodB`），[`ThreeCyc.lean`](lean/ThreeCyc.lean)（三圈引理与定理 1，配合 `Cyc`、`Moore`、`Girth`、`TwoCyc`），[`GlueTri.lean`](lean/GlueTri.lean) 与其他 `Glue*.lean`（粘合引理 L1–L6），[`Count.lean`](lean/Count.lean)（早先的列表版计数） |
 | [`verify/cert_modp.cpp`](verify/cert_modp.cpp) | 18 点以内的方法一：找着色，用模素数证书证明 |
 | [`verify/exact_coords.py`](verify/exact_coords.py) | 方法二：精确有理数，整数坐标，逐对检查 |
 | [`data/certs/`](data/certs/) | 4 到 18 点的着色（`graph6` 加颜色串）；K₄、K₃,₃ 不在其中，因为它们没有满足 (H) 的着色（它们的忠实着色见 `construct/gadgets.py`） |
